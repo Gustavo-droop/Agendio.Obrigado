@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bem-vindo(a) ao Agendio! 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060608;
+  --gold: #d4a843;
+  --gold2: #f5c842;
+  --green: #1a9a56;
+  --white: #f7f2ea;
+  --mid: #555;
+  --smoke: #0e0e10;
+  --rust: #c8440a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── PARTICLES ── */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: fall linear infinite;
+  opacity: 0;
+}
+@keyframes fall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── GLOW BG ── */
+.glow-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 20%, rgba(26,154,86,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(212,168,67,.08) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 20% 60%, rgba(200,68,10,.06) 0%, transparent 50%);
+}
+
+/* ── LAYOUT ── */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 60px;
+  text-align: center;
+}
+
+/* ── BADGE ── */
+.success-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(26,154,86,.12);
+  border: 1px solid rgba(26,154,86,.35);
+  color: var(--green);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  font-family: 'Syne', sans-serif;
+  animation: fadeUp .5s ease both;
+}
+.badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.4); opacity: .6; }
+}
+
+/* ── HERO TEXT ── */
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 12vw, 120px);
+  letter-spacing: 3px;
+  line-height: .9;
+  margin-bottom: 10px;
+  animation: fadeUp .5s .1s ease both;
+}
+.hero-title .line-gold { color: var(--gold); display: block; }
+.hero-title .line-white { color: var(--white); display: block; }
+
+.hero-sub {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(15px, 3vw, 19px);
+  color: rgba(247,242,234,.55);
+  max-width: 500px;
+  line-height: 1.6;
+  margin: 16px auto 40px;
+  animation: fadeUp .5s .2s ease both;
+}
+
+/* ── BIG CHECKMARK ── */
+.check-wrap {
+  position: relative;
+  margin-bottom: 36px;
+  animation: popIn .6s .05s cubic-bezier(.175,.885,.32,1.275) both;
+}
+.check-circle {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d3320, #0a2018);
+  border: 2px solid rgba(26,154,86,.4);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 0 0 12px rgba(26,154,86,.06), 0 0 0 24px rgba(26,154,86,.03);
+}
+.check-circle svg { animation: drawCheck .6s .4s ease both; }
+@keyframes drawCheck {
+  from { stroke-dashoffset: 60; opacity: 0; }
+  to   { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes popIn {
+  from { transform: scale(.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ── STEPS CARD ── */
+.steps-card {
+  background: var(--smoke);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 20px;
+  padding: 32px 28px;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto 32px;
+  animation: fadeUp .5s .35s ease both;
+  position: relative;
+  overflow: hidden;
+}
+.steps-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.steps-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  text-align: left;
+}
+.step-item:last-child { border: none; padding-bottom: 0; }
+.step-num {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rust), #e05510);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(200,68,10,.3);
+  margin-top: 1px;
+}
+.step-text strong {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.step-text span {
+  font-size: 13px;
+  color: rgba(247,242,234,.5);
+  line-height: 1.5;
+}
+.step-text a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212,168,67,.3);
+  transition: border-color .2s;
+}
+.step-text a:hover { border-color: var(--gold); }
+
+/* ── CTA BUTTON ── */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--green), #15834a);
+  color: #fff;
+  border: none;
+  padding: 18px 36px;
+  border-radius: 12px;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .25s;
+  animation: fadeUp .5s .45s ease both;
+  box-shadow: 0 16px 40px rgba(26,154,86,.3);
+  letter-spacing: .3px;
+}
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 50px rgba(26,154,86,.4);
+}
+.cta-btn svg { flex-shrink: 0; }
+
+/* ── SUPPORT LINE ── */
+.support-line {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--mid);
+  animation: fadeUp .5s .55s ease both;
+}
+.support-line a {
+  color: rgba(247,242,234,.5);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  transition: all .2s;
+}
+.support-line a:hover { color: var(--white); border-color: rgba(255,255,255,.3); }
+
+/* ── FOOTER LOGO ── */
+.footer-logo {
+  margin-top: 48px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: rgba(212,168,67,.25);
+  animation: fadeUp .5s .6s ease both;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  .steps-card { padding: 24px 18px; }
+  .cta-btn { width: 100%; justify-content: center; font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow-bg"></div>
+<div id="particles"></div>
+
+<div class="page">
+
+  <!-- Check -->
+  <div class="check-wrap">
+    <div class="check-circle">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none"
+           stroke="#1a9a56" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
+           stroke-dasharray="60" stroke-dashoffset="60">
+        <polyline points="7,19 15,28 31,11"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Badge -->
+  <div class="success-badge">
+    <div class="badge-dot"></div>
+    Compra confirmada
+  </div>
+
+  <!-- Title -->
+  <h1 class="hero-title">
+    <span class="line-gold">Bem-vindo(a)</span>
+    <span class="line-white">ao Agendio!</span>
+  </h1>
+
+  <p class="hero-sub">
+    Sua assinatura está ativa. Agora é só seguir os 3 passos abaixo e em minutos seus clientes já podem agendar online.
+  </p>
+
+  <!-- Steps -->
+  <div class="steps-card">
+    <div class="steps-title">🚀 Próximos passos</div>
+
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <strong>Acesse seu sistema</strong>
+        <span>Clique no botão abaixo para abrir o Agendio. O link também foi enviado para o seu e-mail.</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <strong>Configure seu negócio</strong>
+        <span>Na primeira vez, um assistente vai te guiar: tipo de negócio, nome, horários e senha do painel. Leva menos de 2 minutos.</span>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <strong>Compartilhe com seus clientes</strong>
+        <span>Copie o link do sistema e manda no WhatsApp, coloca no Instagram ou no Google Meu Negócio. Pronto — agenda aberta 24h!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <a href="https://agendio-cheesecake-8c250f.netlify.app/admin" class="cta-btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+    </svg>
+    Acessar meu Agendio agora
+  </a>
+
+  <div class="support-line">
+    Algum problema? Fale comigo pelo <a href="https://wa.me/5521973938044">WhatsApp</a>
+  </div>
+
+  <div class="footer-logo">Agendio</div>
+
+</div>
+
+<script>
+// ── CONFETTI PARTICLES ──
+const colors = ['#d4a843','#f5c842','#1a9a56','#c8440a','#f7f2ea','#4a90d9'];
+const container = document.getElementById('particles');
+
+function createParticle() {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 8 + 4;
+  const isSquare = Math.random() > .5;
+  p.style.cssText = `
+    left: ${Math.random() * 100}%;
+    width: ${size}px;
+    height: ${size}px;
+    background: ${colors[Math.floor(Math.random() * colors.length)]};
+    border-radius: ${isSquare ? '2px' : '50%'};
+    animation-duration: ${Math.random() * 3 + 2}s;
+    animation-delay: ${Math.random() * 4}s;
+    opacity: 0;
+  `;
+  container.appendChild(p);
+  setTimeout(() => p.remove(), 6000);
+}
+
+// Burst on load
+for(let i = 0; i < 60; i++) {
+  setTimeout(createParticle, i * 60);
+}
+
+// Keep a few falling
+setInterval(() => {
+  for(let i = 0; i < 3; i++) createParticle();
+}, 800);
+</script>
+</body>
+</html>
